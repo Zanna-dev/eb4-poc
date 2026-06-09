@@ -7,9 +7,9 @@ export class FinancialInstitution implements IFinancialInstitution {
     fiCode?: string;
     mnemonic?: string;
     dateAdded?: string;
-    dateLastModified?: string;
+    dateLastModified?: string | null;
     addedBy?: string;
-    lastModifiedBy?: string;
+    lastModifiedBy?: string | null;
 
     constructor(init?: Partial<FinancialInstitution>) {
        this.recordId = init?.recordId;

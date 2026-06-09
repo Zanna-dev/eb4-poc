@@ -3,17 +3,30 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import { FinancialInstitution } from './components/financial-institution/financial-institution';
+import{FinancialInstitutionComponent} from './components/financial-institution-component/financial-institution-component';
 import { FinancialInstitutionService } from './services/financial-institution-service';
+// import { FinancialInstitution } from './models/financial-institution';
+import { DxButtonModule, DxLoadPanelModule } from 'devextreme-angular';
+import { DxDataGridModule } from 'devextreme-angular';
+import { CustomStore } from 'devextreme/common/data';
+import { BankingInstituteComponent } from './components/banking-institute.component/banking-institute.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
     App,
-    FinancialInstitution
+    FinancialInstitutionComponent,
+    BankingInstituteComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    DxButtonModule,
+    DxDataGridModule,
+    HttpClientModule,
+    DxLoadPanelModule
+  
+    // FinancialInstitution
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

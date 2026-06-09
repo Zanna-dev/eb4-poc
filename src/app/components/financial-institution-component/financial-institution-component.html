@@ -1,0 +1,120 @@
+<div class="page-container">
+  <h2 class="page-title mt-5" align="center">
+    Financial Institutions
+  </h2>
+
+  <dx-load-panel
+  [visible]="isLoading"
+  [showIndicator]="true"
+  [showPane]="true"
+  message="Loading Financial Institutions...">
+</dx-load-panel>
+
+  <dx-data-grid
+    [dataSource]="dataSource"
+    [keyExpr]="'recordId'"
+    [showBorders]="true"
+    [columnAutoWidth]="true"
+    [rowAlternationEnabled]="true"
+  >
+
+    <!-- Paging -->
+    <dxo-paging [pageSize]="10"></dxo-paging>
+
+    <dxo-pager
+      [showPageSizeSelector]="true"
+      [allowedPageSizes]="[10, 20, 50]"
+      [showInfo]="true">
+    </dxo-pager>
+
+    <!-- Filtering & Search -->
+    <dxo-filter-row [visible]="true"></dxo-filter-row>
+
+    <dxo-search-panel
+      [visible]="true"
+      [width]="240"
+      placeholder="Search...">
+    </dxo-search-panel>
+
+    <dxo-sorting mode="multiple"></dxo-sorting>
+
+    <!-- Editing -->
+    <dxo-editing
+      mode="popup"
+      [allowAdding]="true"
+      [allowUpdating]="true"
+      [allowDeleting]="true"
+      [useIcons]="true">
+
+      <dxo-popup
+        title="Financial Institution"
+        [showTitle]="true"
+        [width]="600"
+        [height]="400">
+      </dxo-popup>
+
+      <dxo-form>
+        <dxi-item dataField="fiName"></dxi-item>
+        <dxi-item dataField="fiCategory"></dxi-item>
+        <dxi-item dataField="fiCode"></dxi-item>
+        <dxi-item dataField="mnemonic"></dxi-item>
+      </dxo-form>
+
+    </dxo-editing>
+
+    <!-- Columns -->
+
+    <dxi-column
+      dataField="recordId"
+      caption="ID"
+      [allowEditing]="false"
+      [width]="80">
+    </dxi-column>
+
+    <dxi-column
+      dataField="fiName"
+      caption="Institution Name">
+    </dxi-column>
+
+    <dxi-column
+      dataField="fiCategory"
+      caption="Category">
+    </dxi-column>
+
+    <dxi-column
+      dataField="fiCode"
+      caption="Code">
+    </dxi-column>
+
+    <dxi-column
+      dataField="mnemonic"
+      caption="Mnemonic">
+    </dxi-column>
+
+    <dxi-column
+      dataField="dateAdded"
+      caption="Date Added"
+      dataType="date">
+    </dxi-column>
+
+    <dxi-column
+      dataField="dateLastModified"
+      caption="Last Modified"
+      dataType="date">
+    </dxi-column>
+
+    <dxi-column
+      dataField="addedBy"
+      caption="Added By">
+    </dxi-column>
+
+    <dxi-column
+      dataField="lastModifiedBy"
+      caption="Last Modified By">
+    </dxi-column>
+    
+    <!-- addedBy: 'admin',
+      lastModifiedBy: 'system' -->
+
+  </dx-data-grid>
+</div>

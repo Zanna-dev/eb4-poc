@@ -5,7 +5,7 @@ export interface IFinancialInstitution {
     fiCode?: string;
     mnemonic?: string;
     dateAdded?: string;
-    dateLastModified?: string;
+    dateLastModified?: string | null;
     addedBy?: string;
-    lastModifiedBy?: string;
+    lastModifiedBy?: string | null;
 }

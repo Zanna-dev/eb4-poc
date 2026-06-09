@@ -8,4 +8,16 @@ import { Component, signal } from '@angular/core';
 })
 export class App {
   protected readonly title = signal('eb4-poc');
+
+
+click(e:any) {
+  alert('Clicked');
+  console.log("Evnt", e);
+  
 }
+
+
+
+  
+}
+
