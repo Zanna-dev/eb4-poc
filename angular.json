@@ -36,7 +36,12 @@
             ],
             "styles": [
               "node_modules/devextreme/dist/css/dx.fluent.blue.light.css",
+              "src/dx.fluent.custom-scheme.css",
               "src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/@popperjs/core/dist/umd/popper.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.min.js"
             ]
           },
           "configurations": {
@@ -93,11 +98,19 @@
               }
             ],
             "styles": [
+              "src/dx.fluent.custom-scheme.css",
               "src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/@popperjs/core/dist/umd/popper.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.min.js"
             ]
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "a1004f15-d74f-4525-a43b-7347e0c5f785"
   }
 }

@@ -1,0 +1,247 @@
+/* Reset margin for all elements */
+* {
+    margin: 0;
+}
+
+.bg-title {
+    background-color: #E6E8EA !important;
+}
+
+.bg-title-border-start {
+    border-top-width: 0px !important;
+    border-bottom-width: 0px !important;
+    border-right-width: 0px !important;
+    border-left-width: 9px !important;
+    border-left-color: #002466 !important;
+    border-left-style: solid !important;
+}
+
+.bg-card-title {
+    background: linear-gradient(to right, #002466, #00B0F0) !important;
+    color: white !important
+}
+
+.custom-card-header-border {
+    border: 1px solid #002466 !important;
+    /* Adjust border width as needed */
+    /* border-image: linear-gradient(to right, #ffffff, #E6E8EA) !important;
+    border-image-slice: 1 !important; */
+    /* Ensures the gradient covers the entire border */
+    border-radius: 0px !important;
+    /* Adjust the radius as needed */
+}
+
+.custom-card-border {
+    border: 1px solid transparent;
+    /* Use transparent for the border to show the gradient properly */
+    border-image: linear-gradient(to bottom, #002466 20%, #E6E8EA 80%) 1;
+    /* Adjust gradient stops */
+    border-image-slice: 1;
+    /* Ensures the gradient covers the entire border */
+    border-radius: 0px;
+}
+
+.btn.btn-primary {
+    background-color: #002466 !important;
+    color: white !important;
+}
+
+.btn.btn-primary:hover {
+    background-color: #002466 !important;
+    color: #FFD700 !important;
+}
+
+.parent-container {
+    width: 100% !important;
+    ;
+    height: 100% !important;
+    ;
+    /* Adjust as needed */
+    overflow-x: auto;
+    /* Enable horizontal scrolling */
+}
+
+#grid {
+    width: 100% !important;
+    ;
+    /* Full width */
+    height: 100% !important;
+    ;
+    /* Full height */
+}
+
+
+
+::ng-deep dx-scroll-view {
+    height: 100%;
+    width: 100%;
+}
+
+::ng-deep .dx-header-row {
+    background-color: #002466 !important;
+    color: white !important;
+    text-transform: capitalize;
+    font-weight: 500 !important;
+}
+
+::ng-deep.dx-header-filter {
+    color: white !important;
+}
+
+::ng-deep.dx-header-filter:hover {
+    color: #FFD700 !important;
+}
+
+::ng-deep.dx-datagrid-borders>.dx-datagrid-pager {
+
+    color: #002466 !important;
+    font-weight: 500 !important;
+}
+
+::ng-deep.dx-button-has-text .dx-button-content {
+    background-color: #002466 !important;
+    color: white !important;
+    text-transform: capitalize;
+    font-weight: 300 !important;
+}
+
+::ng-deep.dx-button-has-icon .dx-icon {
+    color: white !important;
+    font-weight: 300 !important;
+}
+
+::ng-deep.dx-icon-close:before {
+    content: "\f00a";
+    color: white !important;
+}
+
+::ng-deep.dx-closebutton {
+    background-color: #002466 !important;
+}
+
+::ng-deep.dx-data-grid-container {
+    width: 100% !important;
+    height: calc(100vh - 200px) !important;
+    /* Adjust as needed to fit your layout */
+}
+
+/* Optional: Adjust the grid height for smaller screens */
+@media (max-width: 768px) {
+    ::ng-deep.dx-data-grid-container {
+        height: 400px !important;
+        /* Adjust as needed */
+    }
+}
+
+::ng-deep .dx-datagrid-rowsview .dx-row-focused .fa-solid.fa-cog,
+::ng-deep .dx-datagrid-rowsview .dx-row-focused .dx-link.dx-link-edit,
+::ng-deep .dx-datagrid-rowsview .dx-row-focused .dx-link.dx-link-delete,
+::ng-deep .dx-datagrid-rowsview .dx-row-focused .dx-link.dx-link-save,
+::ng-deep .dx-datagrid-rowsview .dx-row-focused .dx-link.dx-link-cancel {
+    color: #fff !important;
+}
+
+::ng-deep .dx-datagrid-rowsview .dx-row:hover .fa-solid.fa-cog,
+::ng-deep .dx-datagrid-rowsview .dx-row:hover .dx-link.dx-link-edit,
+::ng-deep .dx-datagrid-rowsview .dx-row:hover .dx-link.dx-link-delete,
+::ng-deep .dx-datagrid-rowsview .dx-row:hover .dx-link.dx-link-save,
+::ng-deep .dx-datagrid-rowsview .dx-row:hover .dx-link.dx-link-cancel {
+    color: whitesmoke !important;
+}
+
+/* ::ng-deep .dx-datagrid-rowsview .dx-row-focused {
+    background-color: #002466 !important;
+    color: #fff !important;
+} */
+
+
+
+/* Refer Button Styles */
+
+::ng-deep .refer-button.dx-button-has-text .dx-button-content {
+    background-color: #FFD700 !important;
+    color: #002466 !important;
+    text-transform: capitalize;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Apply same color to the icon */
+::ng-deep .refer-button .dx-icon {
+    color: #002466 !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    transform: scaleX(-1);
+}
+
+::ng-deep .refer-button.dx-button-has-text:hover .dx-button-content {
+    background-color: #e6c200 !important;
+    /* darker gold on hover */
+    color: #002466 !important;
+    font-weight: bold !important;
+    /* bold text on hover */
+    transition: all 0.2s ease !important;
+}
+
+::ng-deep .refer-button.dx-button-has-text:hover .dx-icon {
+    color: #002466 !important;
+    font-weight: bold !important;
+    /* bold text on hover */
+    transition: all 0.2s ease !important;
+}
+
+::ng-deep .refer-button.dx-button-has-text:active .dx-button-content {
+    background-color: #ccad00 !important;
+    /* even darker on click */
+    color: #002466 !important;
+    font-weight: bolder !important;
+    /* bold text on hover */
+    transition: all 0.2s ease !important;
+}
+
+::ng-deep .refer-button.dx-button-has-text:active .dx-icon {
+    color: #002466 !important;
+    font-weight: bolder !important;
+    /* bold text on hover */
+    transition: all 0.2s ease !important;
+}
+
+/* COLUMN BUTTON ICON */
+::ng-deep .bi-reply-fill {
+    transform: scaleX(-1) !important;
+    transition: all 0.2s ease !important;
+    color: #002466 !important;
+    font-weight: 500 !important;
+}
+
+.no-focus-outline:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: #ced4da !important;
+    /* Default Bootstrap border color */
+}
+
+/* CUSTOM CONFIRM STYLE */
+::ng-deep .dx-dialog-custom {
+    .dx-popup-content {
+        padding: 20px;
+    }
+
+    .dx-dialog-buttons {
+        justify-content: flex-end !important;
+        /* Moves buttons to right */
+        gap: 10px;
+    }
+
+    .dx-button.dx-button-danger {
+        background-color: #dc3545 !important;
+        /* Red background */
+        border-color: #dc3545 !important;
+        color: white !important;
+    }
+
+    .dx-button.dx-button-danger:hover {
+        background-color: #c82333 !important;
+        border-color: #bd2130 !important;
+    }
+}
