@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import{FinancialInstitutionComponent} from './components/financial-institution-component/financial-institution-component';
+import { FinancialInstitutionComponent } from './components/financial-institution-component/financial-institution-component';
 import { FinancialInstitutionService } from './services/financial-institution-service';
 // import { FinancialInstitution } from './models/financial-institution';
 import { DxButtonModule, DxLoadPanelModule } from 'devextreme-angular';
@@ -25,7 +25,7 @@ import { HttpClientModule } from '@angular/common/http';
     DxDataGridModule,
     HttpClientModule,
     DxLoadPanelModule
-  
+
     // FinancialInstitution
   ],
   providers: [
