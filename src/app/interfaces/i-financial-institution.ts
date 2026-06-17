@@ -1,5 +1,5 @@
 export interface IFinancialInstitution {
-    recordId?: number;
+    recordID?: number;
     fiName?: string;
     fiCategory?: string;
     fiCode?: string;
