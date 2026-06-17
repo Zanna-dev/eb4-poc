@@ -12,7 +12,7 @@
 
   <dx-data-grid
     [dataSource]="dataSource"
-    [keyExpr]="'recordId'"
+    [keyExpr]="'recordID'"
     [showBorders]="true"
     [columnAutoWidth]="true"
     [rowAlternationEnabled]="true"
@@ -27,9 +27,7 @@
       [showInfo]="true">
     </dxo-pager>
 
-    <!-- Filtering & Search -->
-    <dxo-filter-row [visible]="true"></dxo-filter-row>
-
+    <!-- Search -->
     <dxo-search-panel
       [visible]="true"
       [width]="240"
@@ -65,7 +63,7 @@
     <!-- Columns -->
 
     <dxi-column
-      dataField="recordId"
+      dataField="recordID"
       caption="ID"
       [allowEditing]="false"
       [width]="80">

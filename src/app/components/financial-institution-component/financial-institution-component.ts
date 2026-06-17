@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { CustomStore } from 'devextreme/common/data';
-import { FinancialInstitutionService } from '../../services/financial-institution-service';
-import { lastValueFrom, throwError } from 'rxjs';
+import { lastValueFrom } from 'rxjs';
 import { FinancialInstitution } from '../../models/financial-institution';
 import { HttpErrorResponse } from '@angular/common/http';
 import notify from 'devextreme/ui/notify';
 import { confirm } from 'devextreme/ui/dialog';
+import { FinanceService } from '../../services/finance-service';
 
 @Component({
   selector: 'app-financial-institution-component',
@@ -18,12 +18,12 @@ export class FinancialInstitutionComponent {
   cache: FinancialInstitution[] = [];
   isLoading = false;
 
-  constructor(private fs: FinancialInstitutionService) {
+  constructor(private fs: FinanceService) {
 
     this.dataSource = new CustomStore({
 
-      // ✅ FIXED KEY
-      key: 'recordId',
+      // ✅ FIXED KEYS
+      key: 'recordID',
 
       load: () => {
         // this.isLoading = true;  
@@ -39,7 +39,8 @@ export class FinancialInstitutionComponent {
       insert: (values: FinancialInstitution) => {
 
         const newFi: FinancialInstitution = {
-          ...values
+          ...values,
+          addedBy: "pamn2704@gmail.com",
         };
 
         return lastValueFrom(this.fs.createFinancialInstitution(newFi))
@@ -58,7 +59,7 @@ export class FinancialInstitutionComponent {
 
       update: (key: any, values: FinancialInstitution) => {
 
-        const existing = this.cache.find(x => x.recordId === key);
+        const existing = this.cache.find(x => x.recordID === key);
 
         if (!existing) {
           this.showToast('Record not found', 'error');
@@ -68,14 +69,15 @@ export class FinancialInstitutionComponent {
         const updated: FinancialInstitution = {
           ...existing,
           ...values,
-          recordId: key
+          recordID: key,
+          lastModifiedBy: "pamn2704@gmail.com"
         };
 
         return lastValueFrom(this.fs.updateFinancialInstitution(updated))
           .then((res) => {
             const normalized = this.normalizeFinancialInstitution(res ?? updated);
 
-            const index = this.cache.findIndex(x => x.recordId === key);
+            const index = this.cache.findIndex(x => x.recordID === key);
             if (index > -1) {
               this.cache[index] = normalized;
             }
@@ -102,7 +104,7 @@ export class FinancialInstitutionComponent {
 
         return lastValueFrom(this.fs.deleteFinancialInstitution(key))
           .then(() => {
-            this.cache = this.cache.filter(x => x.recordId !== key);
+            this.cache = this.cache.filter(x => x.recordID !== key);
 
             this.showToast('Deleted successfully', 'success');
           })
@@ -117,7 +119,7 @@ export class FinancialInstitutionComponent {
   // 🔹 Normalizer (safe mapping)
   private normalizeFinancialInstitution(raw: any): FinancialInstitution {
     return {
-      recordId: raw.recordId ?? raw.RecordId,
+      recordID: raw.recordID ?? raw.RecordID,
       fiName: raw.fiName ?? raw.FIName,
       fiCategory: raw.fiCategory ?? raw.FICategory,
       fiCode: raw.fiCode ?? raw.FICode,
