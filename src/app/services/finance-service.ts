@@ -7,8 +7,8 @@ import { catchError, delay, Observable, throwError } from 'rxjs';
   providedIn: 'root',
 })
 export class FinanceService {
-  private readonly apiUrl = 'http://localhost:8080/api/financial-institutions';
-  errorKey = 'FinancialInstitutionServiceError';
+  private readonly apiUrl = '/api/FI';
+  // errorKey = 'FinancialInstitutionServiceError';
 
   constructor(private http: HttpClient) { }
 
@@ -16,14 +16,14 @@ export class FinanceService {
     return this.http.get<FinancialInstitution[]>(this.apiUrl)
       .pipe(
         delay(500),
-        catchError(this.errorHandler)
+        catchError(error => this.errorHandler(error))
       );
   }
 
   getFinancialInstitutionById(id: number): Observable<FinancialInstitution> {
     return this.http.get<FinancialInstitution>(`${this.apiUrl}/${id}`)
       .pipe(
-        catchError(this.errorHandler)
+        catchError(error => this.errorHandler(error))
       );
   }
 
@@ -31,27 +31,31 @@ export class FinanceService {
     : Observable<FinancialInstitution> {
     return this.http.post<FinancialInstitution>(this.apiUrl, financialInstitution)
       .pipe(
-        catchError(this.errorHandler)
+        catchError(error => this.errorHandler(error))
       );
   }
 
   updateFinancialInstitution(financialInstitution: FinancialInstitution)
     : Observable<FinancialInstitution> {
-    return this.http.put<FinancialInstitution>(this.apiUrl, financialInstitution)
+    if (!financialInstitution.recordID) {
+      return throwError(() => new Error('Financial institution recordID is required for update'));
+    }
+
+    return this.http.put<FinancialInstitution>(`${this.apiUrl}/${financialInstitution.recordID}`, financialInstitution)
       .pipe(
-        catchError(this.errorHandler)
+        catchError(error => this.errorHandler(error))
       );
   }
 
-  deleteFinancialInstitution(id: number): Observable<FinancialInstitution> {
-    return this.http.delete<FinancialInstitution>(`${this.apiUrl}/${id}`)
+  deleteFinancialInstitution(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`)
       .pipe(
-        catchError(this.errorHandler)
+        catchError(error => this.errorHandler(error))
       );
   }
 
   errorHandler(error: HttpErrorResponse) {
-    console.error(`${this.errorKey}: ${error.message}`);
+    console.error(`HTTP Error: ${error.message}`);
     return throwError(() => error)
   }
 

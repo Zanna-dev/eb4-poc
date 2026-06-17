@@ -1,7 +1,7 @@
 import { IFinancialInstitution } from "../interfaces/i-financial-institution";
 
 export class FinancialInstitution implements IFinancialInstitution {
-    recordId?: number;
+    recordID?: number;
     fiName?: string;
     fiCategory?: string;
     fiCode?: string;
@@ -12,7 +12,7 @@ export class FinancialInstitution implements IFinancialInstitution {
     lastModifiedBy?: string | null;
 
     constructor(init?: Partial<FinancialInstitution>) {
-       this.recordId = init?.recordId;
+       this.recordID = init?.recordID;
        this.fiName = init?.fiName;
        this.fiCategory = init?.fiCategory;
        this.fiCode = init?.fiCode;

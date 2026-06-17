@@ -245,3 +245,15 @@
         border-color: #bd2130 !important;
     }
 }
+
+/* Notification styling */
+::ng-deep .dx-toast-content,
+::ng-deep .dx-toast-message {
+    background-color: #002466 !important;
+    color: white !important;
+}
+
+::ng-deep .dx-toast-content .dx-toast-icon,
+::ng-deep .dx-toast-message .dx-toast-icon {
+    color: white !important;
+}
